@@ -25,12 +25,11 @@ AnchorMed aims to address these challenges through an intelligent platform that 
 
 ## 🛠️ Tech Stack
 
-Add the technologies actually used in the project:
-
-- **Frontend:** [Frontend technologies]
-- **Backend:** [Backend technologies]
-- **Database:** [Database]
-- **AI/ML:** [AI models, APIs or libraries]
+- **Frontend:** [Your frontend technologies]
+- **Backend:** [Your backend technologies]
+- **Database:** [Your database]
+- **AI/ML:** [Your AI model/API]
+- **Web Scraping:** [Scrapingdog API](https://www.scrapingdog.com/) – Used to extract relevant information from web sources and integrate externally available data into the platform.
 - **Tools:** Git, GitHub, VS Code
 
 ## 🏗️ Project Structure
