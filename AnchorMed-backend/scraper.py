@@ -10,7 +10,14 @@ from dotenv import load_dotenv
 load_dotenv()
 SCRAPINGDOG_KEY = os.getenv("SCRAPINGDOG_API_KEY")
 DB_NAME = "achormed.db"
-CACHE_TTL_SECONDS = 7 * 24 * 60 * 60  # 7 days; raise or lower as you like
+
+# How long a saved Scrapingdog response stays valid before we fetch it again.
+CACHE_TTL_SECONDS = 7 * 24 * 60 * 60  # 7 days
+
+# Request keys that hold free text; we normalise them so "Eyelid  Twitching" and
+# "eyelid twitching" share one cache entry.
+_TEXT_KEYS = ("query", "search_query", "q")
+
 
 def _init_cache(conn):
     conn.execute("CREATE TABLE IF NOT EXISTS api_cache (fingerprint TEXT PRIMARY KEY, response_json TEXT)")
@@ -18,6 +25,7 @@ def _init_cache(conn):
         conn.execute("ALTER TABLE api_cache ADD COLUMN created_at REAL")
     except sqlite3.OperationalError:
         pass  # column already exists
+
 
 def get_cached_response(fingerprint: str):
     """Returns cached data only if it exists and is younger than the TTL."""
@@ -35,6 +43,7 @@ def get_cached_response(fingerprint: str):
         return None
     return json.loads(row[0])
 
+
 def save_cached_response(fingerprint: str, data: dict):
     """Saves Scrapingdog's response with a timestamp so it can expire."""
     conn = sqlite3.connect(DB_NAME)
@@ -46,26 +55,29 @@ def save_cached_response(fingerprint: str, data: dict):
     conn.commit()
     conn.close()
 
+
 async def call_scrapingdog(client: httpx.AsyncClient, endpoint: str, params: dict):
     """
-    Sends a request to any Scrapingdog API (google, google_scholar, semantic_scholar, scrape).
-    Checks the local SQLite cache first before spending API credits.
+    Sends a request to any Scrapingdog API (google, google_scholar, semantic_scholar/search,
+    scrape, google_maps, brave/search, ...). Checks the local SQLite cache first so repeated
+    requests cost 0 credits.
     """
-    # Create a unique MD5 fingerprint for this endpoint + query combination
-    normalized = {k: (" ".join(v.lower().split()) if k == "query" and isinstance(v, str) else v) for k, v in params.items()}
+    # Normalise free-text params so near-identical queries share one cache entry
+    normalized = {
+        k: (" ".join(v.lower().split()) if k in _TEXT_KEYS and isinstance(v, str) else v)
+        for k, v in params.items()
+    }
     raw_signature = f"{endpoint}:{json.dumps(normalized, sort_keys=True)}"
     fingerprint = hashlib.md5(raw_signature.encode()).hexdigest()
 
-    # Check cache first
     cached_data = get_cached_response(fingerprint)
     if cached_data:
         print(f"[CACHE HIT] Reused saved data for /{endpoint} (0 credits used)")
         return cached_data
 
-    # Attach your secret API key and send the request to Scrapingdog
     request_params = {**params, "api_key": SCRAPINGDOG_KEY}
     url = f"https://api.scrapingdog.com/{endpoint}"
-    
+
     print(f"[API CALL] Fetching live data from Scrapingdog /{endpoint}...")
     try:
         response = await client.get(url, params=request_params, timeout=45.0)

@@ -121,3 +121,39 @@ footer{background:#051920;color:#8aa8a3;padding:1.5rem clamp(1rem,5vw,4rem);font
 @media(prefers-reduced-motion:reduce){
   .wave,.orb{animation:none} html{scroll-behavior:auto}
 }
+
+/* ===== Added: chips, filters, care finder, explore-further tools, trend lines ===== */
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:-.4rem}
+.chips button,.filters button{font:500 .85rem var(--body);background:#fff;color:var(--tide);border:1.5px solid #bcd7d2;border-radius:99px;padding:.3rem .8rem;cursor:pointer;transition:background .15s,border-color .15s}
+.chips button:hover,.filters button:hover{border-color:var(--tide)}
+.filters{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 auto 1rem}
+.filters button.on{background:var(--tide);color:#fff;border-color:var(--tide)}
+
+.care{margin-top:1.2rem;padding-top:1.2rem;border-top:1px dashed var(--beacon)}
+.care .filters{margin:.7rem 0}
+.places,.vids{display:grid;gap:.7rem;margin-top:1rem}
+.place{background:#fff;border-radius:.9rem;padding:.9rem 1.1rem;color:var(--abyss)}
+.place h4{font:800 1.05rem var(--display)}
+.place h4 a{text-decoration:none;color:var(--tide)}
+.place h4 a:hover{text-decoration:underline}
+.place p{font-size:.92rem;color:var(--slate)}
+.place .acts{display:flex;gap:1rem;margin-top:.5rem;flex-wrap:wrap}
+.place .acts a{font-weight:600;color:var(--tide)}
+.note{font-size:.9rem;color:var(--slate);margin-top:.6rem}
+
+.shore h3 small{font:500 .9rem var(--body);color:var(--slate);letter-spacing:0}
+.tools{display:flex;flex-wrap:wrap;gap:.6rem}
+.tools .copy{margin-top:0}
+.vids{grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.vids .note{grid-column:1/-1}
+.vid{display:block;background:#fff;border-radius:.9rem;overflow:hidden;text-decoration:none;color:var(--abyss);border:2px solid transparent}
+.vid:hover{border-color:var(--tide)}
+.vid img{width:100%;display:block;aspect-ratio:16/9;object-fit:cover}
+.vid span{display:block;padding:.7rem .9rem}
+.vid strong{display:block;font:800 .95rem var(--display)}
+.trend-chart{display:block;width:100%;margin-top:1rem;color:var(--tide);background:#fff;border-radius:.9rem;padding:.8rem}
+.aibox{background:#fff;border-radius:.9rem;padding:1rem 1.2rem;margin-top:1rem;color:var(--abyss)}
+.aibox p{margin:.45rem 0}
+
+.spark{display:block;width:100%;max-width:160px;margin-top:.5rem;color:var(--glass)}
+.card .trend{display:block;margin-top:.2rem;color:#bfe7de}

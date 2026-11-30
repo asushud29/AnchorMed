@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -55,6 +55,88 @@
     <li>Reading your check-in and past logs</li>
     <li>Searching NIH, Mayo, NHS &amp; Cleveland Clinic</li>
     <li>Scanning recent studies</li>
+    <li>Writing your calm summary</li>
+  </ol>
+</section>
+
+<section class="shore" id="report" hidden></section>
+
+<section class="log" id="log">
+  <h2>Your logbook</h2>
+  <p class="sub">Every check-in is saved, and related symptoms are linked so you can see the pattern, not just today.</p>
+  <div id="assess" class="cards"></div>
+  <ol id="timeline" class="timeline"></ol>
+</section>
+</main>
+
+<footer>AnchorMed shares general health information and is not a substitute for professional medical advice. If something feels urgent, contact a doctor or local emergency services.</footer>
+<script src="app.js"></script>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AnchorMed – Check the evidence, not the worst case</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="banner" hidden>Backend not reachable, so you're seeing a sample report. Start the API at <code>127.0.0.1:8000</code> for live results.</div>
+
+<header class="top">
+  <a class="brand" href="#"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="2.5"/><path d="M12 7.5V21M7 11h10M4 15c0 3.5 3.5 6 8 6s8-2.5 8-6"/></svg>AnchorMed</a>
+  <nav><a href="#report">Your report</a><a href="#log">Logbook</a></nav>
+</header>
+
+<main>
+<section class="hero" id="hero">
+  <div class="hero-copy">
+    <h1>Symptoms feel scary at 2&nbsp;a.m.<br>The evidence is usually calmer.</h1>
+    <p>Tell us what you're noticing. AnchorMed reads NIH, Mayo Clinic, NHS and Cleveland Clinic guidance plus recent studies, then lists the everyday causes first. No diagnosis, no doom-scrolling.</p>
+    <ul class="trust"><li>Most common causes first</li><li>Only real, linked sources</li><li>Remembers your history</li></ul>
+  </div>
+
+  <form id="checkin" class="panel" autocomplete="off">
+    <label for="symptoms">What are you noticing?</label>
+    <textarea id="symptoms" rows="3" required placeholder="e.g. My left eyelid has been twitching on and off"></textarea>
+    <div class="chips" id="chips" aria-label="Quick add">
+      <button type="button" data-fill="headache">Headache</button>
+      <button type="button" data-fill="eyelid twitching">Eyelid twitching</button>
+      <button type="button" data-fill="trouble sleeping">Poor sleep</button>
+      <button type="button" data-fill="chest tightness when stressed">Chest tightness</button>
+      <button type="button" data-fill="dizziness when standing up">Dizziness</button>
+    </div>
+
+    <div class="row">
+      <div>
+        <label for="severity">How strong is it? <output id="sevOut">4</output>/10</label>
+        <input id="severity" type="range" min="1" max="10" value="4">
+        <small id="sevHint">Mild swell</small>
+      </div>
+      <div>
+        <label for="days">For how many days?</label>
+        <input id="days" type="number" min="1" max="365" value="1">
+      </div>
+    </div>
+    <button class="cta" id="go" type="submit">Drop anchor and check</button>
+  </form>
+</section>
+
+<div class="sea" aria-hidden="true">
+  <svg class="wave w1" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 60Q90 0 180 60T360 60T540 60T720 60T900 60T1080 60T1260 60T1440 60V120H0Z"/></svg>
+  <svg class="wave w2" viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0 70Q90 20 180 70T360 70T540 70T720 70T900 70T1080 70T1260 70T1440 70V120H0Z"/></svg>
+</div>
+
+<section class="deep" id="research" hidden>
+  <div class="breath"><div class="orb" id="orb"></div><p id="breathTxt">Breathe in</p></div>
+  <ol class="stages" id="stages">
+    <li>Reading your check-in and past logs</li>
+    <li>Searching NIH, Mayo, NHS &amp; Cleveland Clinic</li>
+    <li>Reading guideline pages &amp; recent studies</li>
     <li>Writing your calm summary</li>
   </ol>
 </section>
