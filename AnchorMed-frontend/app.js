@@ -1,4 +1,4 @@
-const API = 'https://YOUR-TUNNEL-URL.trycloudflare.com';   // change if your FastAPI runs elsewhere
+const API = 'https://physiology-asia-blessed-spending.trycloudflare.com';   // change if your FastAPI runs elsewhere
 const USER = 'demo_user';
 
 /* Turn optional tools on or off. Each one only costs Scrapingdog credits when the user taps it.
