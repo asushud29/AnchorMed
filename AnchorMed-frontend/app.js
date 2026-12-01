@@ -1,4 +1,4 @@
-const API = 'http://127.0.0.1:8000';   // change if your FastAPI runs elsewhere
+const API = 'https://YOUR-TUNNEL-URL.trycloudflare.com';   // change if your FastAPI runs elsewhere
 const USER = 'demo_user';
 
 /* Turn optional tools on or off. Each one only costs Scrapingdog credits when the user taps it.
@@ -77,11 +77,19 @@ $('checkin').addEventListener('submit', async e => {
     if (!result) throw new Error('No report received');
     $('banner').hidden = true;
   } catch (err) {
-    console.warn('Falling back to sample report:', err);
+    console.error('LIVE INVESTIGATION FAILED:', err);
+
     $('banner').hidden = false;
-    await new Promise(r => setTimeout(r, 2500));
-    result = SAMPLE;
-  }
+    $('banner').textContent =
+        'Investigation failed: ' + (err.message || String(err));
+
+    stopWaiting();
+
+    $('go').disabled = false;
+    $('go').textContent = 'Drop anchor and check';
+
+    return;
+}
   stopWaiting(); renderReport(result);
   $('go').disabled = false; $('go').textContent = 'Drop anchor and check';
   loadHistory();
