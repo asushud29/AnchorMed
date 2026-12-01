@@ -1,4 +1,4 @@
-const API = '[https://syndication-types-owners-logic.trycloudflare.com](https://syndication-types-owners-logic.trycloudflare.com)';   // change if your FastAPI runs elsewhere
+const API = 'https://syndication-types-owners-logic.trycloudflare.com';   // change if your FastAPI runs elsewhere
 const USER = 'demo_user';
 
 /* Turn optional tools on or off. Each one only costs Scrapingdog credits when the user taps it.
